@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile, readFile, lstat, symlink } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, lstat, symlink, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { temporary, validReport } from '../support/fixtures.mjs';
@@ -77,7 +77,8 @@ test('workspace tool paths cannot escape or traverse symlinks/junctions', async 
     process.platform === 'win32' ? 'junction' : 'dir',
   );
   await assert.rejects(workspaceFile(root, 'linked/out.json'), /Symlinks/);
-  assert.equal(await workspaceFile(root, 'safe/out.json'), path.join(root, 'safe', 'out.json'));
+  const safeFile = await workspaceFile(root, 'safe/out.json');
+  assert.equal(path.relative(await realpath(root), safeFile), path.join('safe', 'out.json'));
 });
 test('all native adapters dry-run cleanly, install complete portable skills, and are idempotent', async (t) => {
   const root = await temporary(t),

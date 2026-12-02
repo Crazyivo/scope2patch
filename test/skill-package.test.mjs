@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm, lstat } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, lstat, realpath } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 test('portable installed skill resolves its references and dependency-free helpers', async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'scope2patch-skill-pack-'));
   t.after(async () => {
-    const actual = await import('node:fs/promises').then((fs) => fs.realpath(dir));
+    const actual = await realpath(dir);
+    const tempRoot = await realpath(os.tmpdir());
     if (
-      path.dirname(actual) !== path.resolve(os.tmpdir()) ||
+      path.dirname(actual).toLowerCase() !== tempRoot.toLowerCase() ||
       !path.basename(actual).startsWith('scope2patch-skill-pack-')
     )
       throw Error('unexpected test cleanup target');

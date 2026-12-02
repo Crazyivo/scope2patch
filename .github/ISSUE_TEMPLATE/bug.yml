@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible toolkit or integration issue.
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include secrets or customer data. Use private vulnerability reporting for security bugs.'
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, Scope2Patch version and client/version if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Command or client setup, expected behavior and actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted output

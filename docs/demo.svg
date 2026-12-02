@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc">
+<title id="title">Scope2Patch local fixture demonstration</title>
+<desc id="desc">A synthetic invoice is exposed to another user. A predefined ownership patch denies that user, preserves the owner's access and passes the regression.</desc>
+<rect width="1040" height="420" rx="18" fill="#0d1421"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
+<text x="36" y="48" fill="#f0f5ff" font-size="24" font-weight="700">scope2patch</text><text x="36" y="78" fill="#9eabc2" font-size="14">Local fixture demo · synthetic accounts · predefined patch</text>
+<path d="M36 104H1004" stroke="#2e3d53"/>
+<text x="36" y="144" fill="#9eabc2" font-size="16">$ node bin/scope2patch.mjs demo</text>
+<text x="36" y="192" fill="#ffad92" font-size="18">BEFORE   exposed</text><text x="350" y="192" fill="#d3ddec" font-size="16">owner 200 · other 200 · canary visible</text>
+<text x="36" y="238" fill="#8cb8ff" font-size="18">PATCH    owner check</text><text x="350" y="238" fill="#d3ddec" font-size="16">invoice.owner !== actor</text>
+<text x="36" y="284" fill="#92e4b4" font-size="18">AFTER    denied</text><text x="350" y="284" fill="#d3ddec" font-size="16">owner 200 · other 404 · canary absent</text>
+<text x="36" y="330" fill="#92e4b4" font-size="18">TEST     passed</text><text x="350" y="330" fill="#d3ddec" font-size="16">owner / other / anonymous</text>
+<path d="M36 356H1004" stroke="#2e3d53"/><text x="36" y="388" fill="#9eabc2" font-size="14">Artifacts: before + after + source patch + regression + HTML / MD / JSON reports</text>
+</g></svg>

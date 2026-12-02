@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Scope2Patch'
+  short_description: 'Prove security bugs, patch causes, preserve regressions'
+  default_prompt: 'Use $scope2patch to review this authorized application, confirm bounded security findings, fix their causes, and recheck with regression tests.'

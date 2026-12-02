@@ -1,0 +1,59 @@
+{
+  "name": "@crazyivo/scope2patch",
+  "version": "0.1.0",
+  "description": "Evidence-first security skill, CLI and MCP tools for coding agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "scope2patch": "bin/scope2patch.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "examples",
+    "docs",
+    "README.md",
+    "README.ru.md",
+    "LICENSE",
+    "SECURITY.md",
+    "support",
+    "test",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/scope2patch.mjs",
+    "demo": "node bin/scope2patch.mjs demo",
+    "prepack": "npm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs:compat": "node scripts/compatibility.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Crazyivo/scope2patch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Crazyivo/scope2patch/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "mcp",
+    "security",
+    "codex",
+    "claude",
+    "authorization",
+    "security-testing"
+  ],
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

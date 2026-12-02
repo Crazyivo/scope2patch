@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Example review — replace with observed results",
+  "findings": [
+    {
+      "id": "S2P-001",
+      "title": "Ownership boundary requires review",
+      "severity": "medium",
+      "status": "suspected",
+      "summary": "Template hypothesis only. No runtime test or vulnerability is claimed.",
+      "evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "area": "Resource authorization",
+      "status": "untested",
+      "detail": "Provide two synthetic accounts and an exact authorized local/staging origin before testing."
+    }
+  ]
+}

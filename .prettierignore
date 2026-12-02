@@ -1,0 +1,4 @@
+node_modules/
+.scope2patch/
+package-lock.json
+*.svg
